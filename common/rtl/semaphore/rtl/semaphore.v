@@ -17,6 +17,7 @@ module semaforo #(
 )(
     input  wire clk,
     input  wire rst_n,                // reset asíncrono, activo en bajo
+    input  wire ped_req,              // botón peatonal
     output reg  red,
     output reg  yellow,
     output reg  green
@@ -57,7 +58,7 @@ module semaforo #(
         if (!rst_n) begin
             state <= S_GREEN;
             cnt   <= {CW{1'b0}};
-        end else if (cnt == limit - 1'b1) begin
+        end else if (cnt == limit - 1'b1 || (state == S_GREEN && ped_req)) begin
             state <= next_state;      // se acabó el tiempo: avanza
             cnt   <= {CW{1'b0}};
         end else begin
